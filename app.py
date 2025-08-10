@@ -10,7 +10,7 @@ load_dotenv()
 
 # Initialize app
 app = Flask(__name__)
-CORS(app)
+CORS(app,resources={r"/*": {"origins": "http://3.110.190.148:3000"}})
 
 # MongoDB setup
 MONGO_URI = os.getenv('MONGO_URI')
@@ -42,4 +42,4 @@ def submit():
 
 # Run server
 if __name__ == "__main__":
-    app.run(port=5005, host='0.0.0.0', debug=True)
+    app.run(port=5004, host='0.0.0.0', debug=True)
